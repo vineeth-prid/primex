@@ -8,6 +8,7 @@ export async function POST(req: Request) {
     const form = await req.formData();
     const data = parseCheckin(JSON.parse(String(form.get("data") ?? "{}")));
     const files = form.getAll("photos").filter((f): f is File => f instanceof File);
+    if (!files.length) throw new InputError("At least one vehicle photo is required");
     if (files.length > LIMITS.photos) throw new InputError(`Maximum ${LIMITS.photos} photos`);
     const photos = [];
     for (const f of files) photos.push(await toWebp(f)); // sequential: keeps memory flat on a small VPS

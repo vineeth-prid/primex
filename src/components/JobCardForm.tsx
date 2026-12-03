@@ -102,6 +102,7 @@ export default function JobCardForm() {
 
   function onNext(e: React.FormEvent) {
     e.preventDefault();
+    if (d!.step === 2 && !d!.photos.length) return setError("Add at least one vehicle photo to continue.");
     if (d!.step < STEPS.length - 1) return go(d!.step + 1);
     if (!d!.acceptMode) return setError("The customer must accept the Terms and Conditions.");
     if (!d!.signature) return setError("The customer signature is required.");

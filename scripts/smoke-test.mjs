@@ -75,6 +75,9 @@ assert.equal(saved.d, "2026-11-26");
 r = await call("/api/jobcards", "staff", { method: "POST", body: await withFiles(checkinForm({ deliveryDate: "2026-11-01" }), 0) });
 assert.equal(r.status, 400);
 assert.match((await r.json()).error, /Delivery Date/);
+r = await call("/api/jobcards", "staff", { method: "POST", body: await withFiles(checkinForm(), 0) });
+assert.equal(r.status, 400);
+assert.match((await r.json()).error, /photo is required/);
 assert.match(await (await call("/admin?q=JTMHV05J704", "admin")).text(), new RegExp(created.jobCardNumber));
 
 // PDF
